@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-brand-dark text-white font-sans antialiased;
+    background-color: #141414;
+  }
+
+  * {
+    @apply box-border;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-red hover:bg-red-700 text-white font-semibold px-6 py-3 rounded-md transition-all duration-200 ease-in-out active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white font-semibold px-6 py-3 rounded-md transition-all duration-200 ease-in-out active:scale-95;
+  }
+
+  .card {
+    @apply bg-brand-card rounded-xl overflow-hidden transition-transform duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-black/60 cursor-pointer;
+  }
+
+  .nav-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200 text-sm font-medium;
+  }
+
+  .section-title {
+    @apply text-xl md:text-2xl font-bold text-white mb-4;
+  }
+
+  .badge {
+    @apply px-2 py-0.5 text-xs font-semibold rounded uppercase tracking-wider;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+}
