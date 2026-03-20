@@ -8,16 +8,17 @@ const NAV_LINKS = [
   { label: 'Browse', path: '/browse' },
   { label: 'Movies', path: '/browse?type=movie' },
   { label: 'TV Shows', path: '/browse?type=tv' },
+  { label: 'Free on YouTube', path: '/youtube-free' },
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false)
-  const [menuOpen, setMenuOpen]     = useState(false)
-  const [dropOpen, setDropOpen]     = useState(false)
-  const [search, setSearch]         = useState('')
-  const { currentUser }             = useAuth()
-  const navigate                    = useNavigate()
-  const dropRef                     = useRef(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [dropOpen, setDropOpen] = useState(false)
+  const [search, setSearch] = useState('')
+  const { currentUser } = useAuth()
+  const navigate = useNavigate()
+  const dropRef = useRef(null)
 
   // Scroll listener
   useEffect(() => {
@@ -54,20 +55,19 @@ export default function Navbar() {
   // Derive initials from displayName or email
   const initials = currentUser
     ? (currentUser.displayName || currentUser.email || 'U')
-        .split(' ')
-        .map((w) => w[0])
-        .join('')
-        .toUpperCase()
-        .slice(0, 2)
+      .split(' ')
+      .map((w) => w[0])
+      .join('')
+      .toUpperCase()
+      .slice(0, 2)
     : 'U'
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
           ? 'bg-brand-dark/95 backdrop-blur-md shadow-lg shadow-black/40'
           : 'bg-gradient-to-b from-black/70 to-transparent'
-      }`}
+        }`}
     >
       <div className="max-w-screen-xl mx-auto px-4 md:px-8 flex items-center justify-between h-16">
         {/* Logo */}
@@ -84,8 +84,7 @@ export default function Navbar() {
               <NavLink
                 to={link.path}
                 className={({ isActive }) =>
-                  `text-sm font-medium transition-colors duration-200 ${
-                    isActive ? 'text-white' : 'text-gray-400 hover:text-white'
+                  `text-sm font-medium transition-colors duration-200 ${isActive ? 'text-white' : 'text-gray-400 hover:text-white'
                   }`
                 }
               >
@@ -152,7 +151,16 @@ export default function Navbar() {
 
                   <div className="py-1">
                     <button
-                      onClick={() => { setDropOpen(false); navigate('/browse') }}
+                      onClick={() => { setDropOpen(false); navigate('/profile') }}
+                      className="w-full text-left px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-2.5"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                      Profile
+                    </button>
+                    <button
+                      onClick={() => { setDropOpen(false); navigate('/watchlist') }}
                       className="w-full text-left px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors flex items-center gap-2.5"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -251,6 +259,12 @@ export default function Navbar() {
                     <p className="text-gray-500 text-xs">{currentUser.email}</p>
                   </div>
                 </div>
+                <button onClick={() => { setMenuOpen(false); navigate('/profile') }} className="text-sm text-gray-300 text-left py-1">
+                  Profile
+                </button>
+                <button onClick={() => { setMenuOpen(false); navigate('/watchlist') }} className="text-sm text-gray-300 text-left py-1">
+                  My Watchlist
+                </button>
                 <button
                   onClick={() => { setMenuOpen(false); handleSignOut() }}
                   className="text-sm text-red-400 text-left py-1"
@@ -260,7 +274,7 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Link to="/login"  onClick={() => setMenuOpen(false)} className="text-sm text-gray-300 py-1">Sign In</Link>
+                <Link to="/login" onClick={() => setMenuOpen(false)} className="text-sm text-gray-300 py-1">Sign In</Link>
                 <Link to="/signup" onClick={() => setMenuOpen(false)} className="text-sm font-semibold text-brand-red py-1">Sign Up</Link>
               </>
             )}

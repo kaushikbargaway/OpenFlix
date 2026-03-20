@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useState } from 'react'
 import { onAuthChanged } from '../firebase/auth'
 import { createUserDocument } from '../firebase/firestore'
 
@@ -12,9 +12,6 @@ const AuthContext = createContext(null)
  * Exposed values:
  *   currentUser  — Firebase User object or null (null = not signed in)
  *   loading      — true while the initial auth check is still pending
- *
- * NOTE: Children are always rendered. Use the `loading` flag in individual
- * components if you need to show a spinner before auth resolves.
  */
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null)
@@ -23,26 +20,33 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     let unsubscribe = () => {}
 
+    // Safety net: resolve loading within 3 s even if Firebase stalls or is misconfigured
+    const timeout = setTimeout(() => setLoading(false), 3000)
+
     try {
-      unsubscribe = onAuthChanged(async (user) => {
-        if (user) {
-          // Ensure a Firestore user document exists on first login
-          try {
-            await createUserDocument(user)
-          } catch (err) {
-            console.warn('[AuthProvider] Could not create user document:', err.message)
-          }
-        }
+      unsubscribe = onAuthChanged((user) => {
+        clearTimeout(timeout)
         setCurrentUser(user)
         setLoading(false)
+
+        // Create Firestore user doc in the background — does NOT block loading state
+        if (user) {
+          createUserDocument(user).catch((err) =>
+            console.warn('[AuthProvider] Could not create user document:', err.message)
+          )
+        }
       })
     } catch (err) {
       // Firebase not configured (missing .env) — degrade gracefully
+      clearTimeout(timeout)
       console.warn('[AuthProvider] Firebase not initialised:', err.message)
       setLoading(false)
     }
 
-    return unsubscribe
+    return () => {
+      clearTimeout(timeout)
+      unsubscribe()
+    }
   }, [])
 
   return (
@@ -54,4 +58,5 @@ export function AuthProvider({ children }) {
 
 export { AuthContext }
 export default AuthContext
+
 

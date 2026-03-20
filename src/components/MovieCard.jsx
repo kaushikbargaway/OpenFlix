@@ -4,22 +4,29 @@ import { formatRating, truncate } from '../utils/helpers'
 export default function MovieCard({ movie }) {
   const navigate = useNavigate()
 
+  const goToDetail = () =>
+    navigate(`/movie/${movie.id}`, { state: { mediaType: movie.type ?? 'movie' } })
+
   return (
     <div
       className="card shrink-0 w-44 md:w-52"
-      onClick={() => navigate(`/movie/${movie.id}`)}
+      onClick={goToDetail}
       role="button"
       tabIndex={0}
-      onKeyDown={(e) => e.key === 'Enter' && navigate(`/movie/${movie.id}`)}
+      onKeyDown={(e) => e.key === 'Enter' && goToDetail()}
     >
       {/* Poster Image */}
       <div className="relative overflow-hidden aspect-[2/3]">
-        <img
-          src={movie.poster}
-          alt={movie.title}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          loading="lazy"
-        />
+        {movie.poster ? (
+          <img
+            src={movie.poster}
+            alt={movie.title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full bg-zinc-800 flex items-center justify-center text-gray-600 text-3xl">🎬</div>
+        )}
         {/* Overlay on hover */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3">
           <p className="text-white text-xs leading-snug">{truncate(movie.description, 80)}</p>

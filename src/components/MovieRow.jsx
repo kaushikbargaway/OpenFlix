@@ -37,8 +37,9 @@ export default function MovieRow({ title, movies }) {
           className="flex gap-3 overflow-x-auto scrollbar-hide px-4 md:px-8 pb-2"
         >
           {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+            <MovieCard key={`${movie.type ?? 'item'}-${movie.id}`} movie={movie} />
           ))}
+
         </div>
       </div>
     </div>

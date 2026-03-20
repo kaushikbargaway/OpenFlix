@@ -1,11 +1,15 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import ProtectedRoute from './components/ProtectedRoute'
 import Home from './pages/Home'
 import Browse from './pages/Browse'
 import MovieDetail from './pages/MovieDetail'
+import Watchlist from './pages/Watchlist'
+import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import YoutubeFree from './pages/YoutubeFree'
 
 function App() {
   return (
@@ -14,12 +18,27 @@ function App() {
         <Navbar />
         <main>
           <Routes>
-            {/* Main app routes */}
-            <Route path="/"          element={<Home />} />
-            <Route path="/browse"    element={<Browse />} />
-            <Route path="/movie/:id" element={<MovieDetail />} />
+            {/* ── Protected routes — require authentication ── */}
+            <Route path="/" element={
+              <ProtectedRoute><Home /></ProtectedRoute>
+            } />
+            <Route path="/browse" element={
+              <ProtectedRoute><Browse /></ProtectedRoute>
+            } />
+            <Route path="/movie/:id" element={
+              <ProtectedRoute><MovieDetail /></ProtectedRoute>
+            } />
+            <Route path="/watchlist" element={
+              <ProtectedRoute><Watchlist /></ProtectedRoute>
+            } />
+            <Route path="/profile" element={
+              <ProtectedRoute><Profile /></ProtectedRoute>
+            } />
+            <Route path="/youtube-free" element={
+              <ProtectedRoute><YoutubeFree /></ProtectedRoute>
+            } />
 
-            {/* Auth routes — Navbar still shows but pages handle their own layout */}
+            {/* ── Public routes ── */}
             <Route path="/login"  element={<Login />} />
             <Route path="/signup" element={<Signup />} />
 
@@ -32,4 +51,5 @@ function App() {
 }
 
 export default App
+
 
