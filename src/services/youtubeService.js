@@ -143,6 +143,155 @@ const normaliseSearchItem = (item) => {
   }
 }
 
+// ─── Static curated anime fallback ───────────────────────────────────────────
+// Officially free anime episodes / series available on YouTube
+export const STATIC_FREE_ANIME = [
+  {
+    id: 'anime-AV97zsyd7QI',
+    youtubeId: 'AV97zsyd7QI',
+    title: 'Naruto — Episode 1',
+    description: 'The story of Naruto Uzumaki, a young ninja who dreams of becoming the strongest ninja and the leader of his village.',
+    thumbnail: 'https://img.youtube.com/vi/AV97zsyd7QI/hqdefault.jpg',
+    year: 2002,
+    genre: 'Action / Adventure',
+    duration: '24 min',
+    rating: 8.4,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-mgRreGHBR60',
+    youtubeId: 'mgRreGHBR60',
+    title: 'Bleach — Episode 1',
+    description: 'Ichigo Kurosaki is a teenager who can see ghosts. His life changes when he meets Rukia, a Soul Reaper who gives him her powers.',
+    thumbnail: 'https://img.youtube.com/vi/mgRreGHBR60/hqdefault.jpg',
+    year: 2004,
+    genre: 'Action / Supernatural',
+    duration: '24 min',
+    rating: 8.2,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-QczGoCmX-pI',
+    youtubeId: 'QczGoCmX-pI',
+    title: 'One Piece — Episode 1',
+    description: 'Monkey D. Luffy sets sail to become the King of the Pirates, gathering a crew of diverse companions along the way.',
+    thumbnail: 'https://img.youtube.com/vi/QczGoCmX-pI/hqdefault.jpg',
+    year: 1999,
+    genre: 'Adventure / Comedy',
+    duration: '24 min',
+    rating: 8.9,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-dDMvOtCfQsI',
+    youtubeId: 'dDMvOtCfQsI',
+    title: 'Fairy Tail — Episode 1',
+    description: 'Lucy Heartfilia joins the most famous guild in the land — Fairy Tail — and begins her adventures with fire wizard Natsu Dragneel.',
+    thumbnail: 'https://img.youtube.com/vi/dDMvOtCfQsI/hqdefault.jpg',
+    year: 2009,
+    genre: 'Fantasy / Action',
+    duration: '24 min',
+    rating: 8.0,
+    channel: 'Funimation',
+  },
+  {
+    id: 'anime-zqF7hnAk01I',
+    youtubeId: 'zqF7hnAk01I',
+    title: 'Dragon Ball — Episode 1',
+    description: 'Young Goku and Bulma team up to search for the seven Dragon Balls, which can grant any wish to those who gather them all.',
+    thumbnail: 'https://img.youtube.com/vi/zqF7hnAk01I/hqdefault.jpg',
+    year: 1986,
+    genre: 'Adventure / Comedy',
+    duration: '24 min',
+    rating: 8.6,
+    channel: 'Toei Animation',
+  },
+  {
+    id: 'anime-O-Ql2nFOBLk',
+    youtubeId: 'O-Ql2nFOBLk',
+    title: 'Hunter x Hunter — Episode 1',
+    description: 'Gon Freecss discovers his father, Ging, is one of the world\'s greatest Hunters, and sets out to find him.',
+    thumbnail: 'https://img.youtube.com/vi/O-Ql2nFOBLk/hqdefault.jpg',
+    year: 2011,
+    genre: 'Action / Adventure',
+    duration: '24 min',
+    rating: 9.0,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-4tmqyJlcJtM',
+    youtubeId: '4tmqyJlcJtM',
+    title: 'Sword Art Online — Episode 1',
+    description: 'Ten thousand players are trapped inside a virtual reality MMORPG and can only escape by reaching the 100th floor of Aincrad.',
+    thumbnail: 'https://img.youtube.com/vi/4tmqyJlcJtM/hqdefault.jpg',
+    year: 2012,
+    genre: 'Action / Fantasy',
+    duration: '24 min',
+    rating: 7.7,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-VRZVujfVab0',
+    youtubeId: 'VRZVujfVab0',
+    title: 'Black Clover — Episode 1',
+    description: 'Asta and Yuno grow up together with a dream of becoming the Wizard King — despite Asta having no magic power at all.',
+    thumbnail: 'https://img.youtube.com/vi/VRZVujfVab0/hqdefault.jpg',
+    year: 2017,
+    genre: 'Action / Magic',
+    duration: '24 min',
+    rating: 8.0,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-7oHB7LYRBHM',
+    youtubeId: '7oHB7LYRBHM',
+    title: 'Fullmetal Alchemist — Episode 1',
+    description: 'Two brothers use alchemy in a forbidden attempt to resurrect their mother, paying a terrible price for breaking the law of equivalent exchange.',
+    thumbnail: 'https://img.youtube.com/vi/7oHB7LYRBHM/hqdefault.jpg',
+    year: 2003,
+    genre: 'Adventure / Drama',
+    duration: '24 min',
+    rating: 8.6,
+    channel: 'Funimation',
+  },
+  {
+    id: 'anime-mDHKsaLDhyI',
+    youtubeId: 'mDHKsaLDhyI',
+    title: 'Demon Slayer — Episode 1',
+    description: 'Tanjiro Kamado embarks on a perilous journey after his family is slaughtered by demons and his sister Nezuko is transformed into one.',
+    thumbnail: 'https://img.youtube.com/vi/mDHKsaLDhyI/hqdefault.jpg',
+    year: 2019,
+    genre: 'Action / Dark Fantasy',
+    duration: '24 min',
+    rating: 9.0,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-EP0GEIdudX8',
+    youtubeId: 'EP0GEIdudX8',
+    title: 'My Hero Academia — Episode 1',
+    description: 'In a world where most people have superpowers called "Quirks", Izuku Midoriya is born powerless yet dreams of becoming a hero.',
+    thumbnail: 'https://img.youtube.com/vi/EP0GEIdudX8/hqdefault.jpg',
+    year: 2016,
+    genre: 'Superhero / Action',
+    duration: '24 min',
+    rating: 8.5,
+    channel: 'Crunchyroll',
+  },
+  {
+    id: 'anime-hgcHNv2bgcQ',
+    youtubeId: 'hgcHNv2bgcQ',
+    title: 'Boruto — Episode 1',
+    description: 'Boruto Uzumaki, son of Naruto, begins his ninja journey in a new era where technology meets the world of shinobi.',
+    thumbnail: 'https://img.youtube.com/vi/hgcHNv2bgcQ/hqdefault.jpg',
+    year: 2017,
+    genre: 'Action / Adventure',
+    duration: '24 min',
+    rating: 6.3,
+    channel: 'Crunchyroll',
+  },
+]
+
 // ─── Public API ──────────────────────────────────────────────────────────────
 export const youtubeService = {
   /**
@@ -178,6 +327,51 @@ export const youtubeService = {
     }
 
     return movies.length > 0 ? movies : null
+  },
+
+  /**
+   * Search YouTube for free anime episodes/movies using multiple targeted queries,
+   * de-duplicate by videoId, and return combined results.
+   */
+  getFreeAnime: async (maxPerQuery = 15) => {
+    // Run targeted searches in parallel to get a rich, varied list
+    const queries = [
+      { q: '"full episode" anime official', videoDuration: 'medium', type: 'video', videoEmbeddable: 'true' },
+      { q: '"episode 1" anime dub sub official', videoDuration: 'medium', type: 'video', videoEmbeddable: 'true' },
+      { q: '"full movie" anime free watch', videoDuration: 'long', type: 'video', videoEmbeddable: 'true' },
+    ]
+
+    const results = await Promise.allSettled(
+      queries.map((params) =>
+        request('/search', { part: 'snippet', maxResults: maxPerQuery, ...params })
+      )
+    )
+
+    const seen = new Set()
+    const anime = []
+    
+    // Filter out common non-show content like AMVs, reviews, reactions, trailers, etc.
+    const excludePatterns = /amv|review|reaction|trailer|teaser|clip|opening|ending|\bop\b|\bed\b|vtuber|gameplay|music video|cover\b/i
+
+    for (const result of results) {
+      if (result.status !== 'fulfilled' || !result.value?.items) continue
+      for (const item of result.value.items) {
+        const videoId = item.id?.videoId
+        if (!videoId || seen.has(videoId)) continue
+        
+        const title = item.snippet?.title || ''
+        if (excludePatterns.test(title)) continue
+        
+        seen.add(videoId)
+        const normalised = normaliseSearchItem(item)
+        if (normalised) {
+          normalised.genre = 'Free Anime'
+          anime.push(normalised)
+        }
+      }
+    }
+
+    return anime.length > 0 ? anime : null
   },
 
   /**

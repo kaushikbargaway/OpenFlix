@@ -10,6 +10,7 @@ import NotFound from './pages/NotFound'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import YoutubeFree from './pages/YoutubeFree'
+import AnimeYoutube from './pages/AnimeYoutube'
 
 function App() {
   return (
@@ -36,6 +37,9 @@ function App() {
             } />
             <Route path="/youtube-free" element={
               <ProtectedRoute><YoutubeFree /></ProtectedRoute>
+            } />
+            <Route path="/anime-youtube" element={
+              <ProtectedRoute><AnimeYoutube /></ProtectedRoute>
             } />
 
             {/* ── Public routes ── */}

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { label: 'Movies', path: '/browse?type=movie' },
   { label: 'TV Shows', path: '/browse?type=tv' },
   { label: 'Free on YouTube', path: '/youtube-free' },
+  { label: 'Anime', path: '/anime-youtube' },
 ]
 
 export default function Navbar() {
